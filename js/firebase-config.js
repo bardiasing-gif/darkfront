@@ -1,7 +1,7 @@
 // تنظیمات عمومی Firebase Web App پروژه DARK FRONT
-// این مقادیر برای اپ وب هستند؛ کلید خصوصی Admin SDK را هرگز اینجا قرار نده.
+// این مقادیر از بخش SDK setup and configuration > Config برداشته شده‌اند.
 export const firebaseConfig = {
-  apiKey: "AIzaSyAyA3LP18t7geo0auQaTvO_g-kjKS-TMRf1s",
+  apiKey: "AIzaSyA3LP18t7geo0auQaTv0_g-kjKS-TMRf1s",
   authDomain: "dark-front.firebaseapp.com",
   projectId: "dark-front",
   storageBucket: "dark-front.firebasestorage.app",
@@ -10,8 +10,6 @@ export const firebaseConfig = {
 };
 
 export const isFirebaseConfigured = Boolean(
-  firebaseConfig.apiKey &&
-  firebaseConfig.authDomain &&
-  firebaseConfig.projectId &&
-  firebaseConfig.appId
+  firebaseConfig.apiKey && firebaseConfig.authDomain &&
+  firebaseConfig.projectId && firebaseConfig.appId
 );
