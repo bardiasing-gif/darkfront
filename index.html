@@ -7,7 +7,7 @@
 <section class="screen" id="name"><div class="brand">✦ DARK <b>FRONT</b></div><div class="form"><div class="sigil">♜</div><small>فرمانده جدید</small><h2>نامت را وارد کن</h2><p>این نام در پروفایل و جدول رتبه‌بندی نمایش داده می‌شود.</p><label>نام فرمانده</label><input id="nameInput" maxlength="18" placeholder="مثلاً Shadow"><div class="error" id="error"></div><button id="confirm">تأیید و ادامه ←</button></div><footer>نام را بعداً از تنظیمات می‌توانی تغییر دهی.</footer></section>
 <section class="screen" id="story"><div class="brand">DARK <b>FRONT</b><small>PROLOGUE / 01</small></div><div class="story-art"><div class="sun"></div><div class="ruins"></div></div><div class="story-copy"><small>گزارش محرمانه</small><h2>شهر سقوط کرده است.</h2><p>مرزها شکسته‌اند و دو جبهه برای کنترل آخرین دژها می‌جنگند. از این لحظه، تصمیم‌های تو سرنوشت میدان را تعیین می‌کند.</p><div class="actions"><button class="ghost" id="skip">رد کردن داستان</button><button id="continue">ادامه ←</button></div></div></section>
 <section class="screen home" id="home"><header><div class="brand">✦ DARK <b>FRONT</b></div><button class="gear" id="settings">⚙</button></header>
-<div class="player"><div class="avatar">♜</div><div class="playerdata"><small>فرمانده</small><b id="playerName">فرمانده</b><div class="level"><span>سطح ۱</span><i><u></u></i><span>۰ / ۱۰۰</span></div></div><div class="resources"><b>● <span id="coins">0</span></b><b>◆ <span id="cups">0</span></b></div></div>
+<div class="player"><div class="avatar" id="homeAvatar">♜</div><div class="playerdata"><small>فرمانده</small><b id="playerName">فرمانده</b><div class="level"><span id="homeLevel">سطح ۱</span><i><u id="homeXpBar"></u></i><span id="homeXpText">۰ / ۱۰۰</span></div></div><div class="resources"><b>● <span id="coins">0</span></b><b>◆ <span id="cups">0</span></b></div></div>
 <div class="battle"><div class="stamp">DF<small>01</small></div><small>YOUR NEXT MISSION</small><h1>برای نبرد<br><em>آماده شو</em></h1><p>ارتشت را انتخاب کن و به میدان برو.</p><button id="battle">ورود به نبرد ←</button></div>
 <div class="tiles"><button id="fighters"><strong>⚔</strong><span><b>نیروهای من</b><small>مدیریت و ارتقای جنگجویان</small></span>←</button><button id="fortress"><strong>♜</strong><span><b>دژ فرماندهی</b><small>ارتقای برج‌ها و استحکامات</small></span>←</button><button id="store"><strong>▣</strong><span><b>فروشگاه</b><small>به‌زودی در دسترس</small></span>←</button></div>
 <nav><span class="selected">⌂<small>خانه</small></span><span id="navF">⚔<small>نیروها</small></span><span id="navS">▣<small>فروشگاه</small></span><span id="profile">♜<small>پروفایل</small></span></nav></section>
@@ -32,9 +32,9 @@
   <header class="section-head">
     <button class="back" id="selectBack">← بازگشت</button>
     <div><small>BATTLE LOADOUT</small><h2>انتخاب نیروها</h2></div>
-    <span class="owned-count" id="selectedCount">۴ / ۴</span>
+    <span class="owned-count" id="selectedCount">۴ / ۵</span>
   </header>
-  <p class="section-note">برای این نبرد نیروهایت را انتخاب کن. در حال حاضر ۴ نوع نیرو در دسترس است؛ برای نبرد می‌توانی هر چهار نیرو را انتخاب کنی.</p>
+  <p class="section-note">برای این نبرد نیروهایت را انتخاب کن. می‌توانی حداکثر ۵ نوع نیرو برداری.</p>
   <div class="selection-list" id="selectionList"></div>
   <div class="selection-bottom">
     <div><small>ترکیب این نبرد</small><b id="selectionSummary">۴ نیرو انتخاب شده</b></div>
@@ -63,7 +63,7 @@
   <div class="detail-level"><span id="detailLevel">سطح ۱</span><b>حداکثر سطح ۴۰</b></div>
   <div class="stats-grid">
     <div><small>جان</small><b id="statHp">—</b></div><div><small>قدرت حمله</small><b id="statDamage">—</b></div>
-    <div><small>سرعت حرکت</small><b id="statSpeed">—</b></div><div><small>فاصله حمله</small><b id="statRate">—</b></div>
+    <div><small>سرعت حرکت</small><b id="statSpeed">—</b></div><div><small>سرعت حمله</small><b id="statRate">—</b></div>
     <div><small>برد حمله</small><b id="statRange">—</b></div><div><small>هزینه اکسیر</small><b id="statElixir">—</b></div>
   </div>
   <div class="upgrade-panel"><div><small>هزینه ارتقای بعدی</small><b id="unitUpgradeCost">— سکه</b></div><button id="upgradeUnit">ارتقای نیرو</button></div><p class="detail-warning">هزینه‌ها و آمار این نسخه آزمایشی‌اند و در مرحله بالانس قابل تغییر هستند.</p>
@@ -79,6 +79,15 @@
   <div class="timer-panel" id="fortressTimer" hidden><span>زمان باقی‌مانده</span><b id="timerText">—</b><button id="speedFortress">تسریع با سکه</button></div>
   <p class="detail-warning">اعداد و زمان‌های این نسخه برای آزمایش رابط و منطق هستند؛ بالانس نهایی بعداً انجام می‌شود.</p>
 </section>
+<section class="screen profile-screen" id="profilePage">
+<header class="section-head"><button class="back" id="profileBack">← بازگشت</button><div><small>COMMANDER DOSSIER</small><h2>پروفایل فرمانده</h2></div><span class="owned-count">D.F</span></header>
+<div class="profile-hero"><div class="profile-avatar-wrap frame-bronze" id="profileAvatarWrap"><div class="profile-avatar" id="profileAvatar">♜</div><span class="profile-rank" id="profileRank">I</span></div><div class="profile-identity"><small>فرمانده میدان نبرد</small><h2 id="profileName">فرمانده</h2><span id="profileLevel">سطح ۱</span></div><div class="profile-cups"><b id="profileCups">۰</b><small>جام</small></div></div>
+<div class="profile-xp"><div><span>تجربه فرمانده</span><b id="profileXpText">۰ / ۱۰۰ XP</b></div><i><u id="profileXpBar"></u></i></div>
+<div class="profile-stats"><div><small>کل نبردها</small><b id="profileBattles">۰</b></div><div><small>پیروزی‌ها</small><b id="profileWins">۰</b></div><div><small>شکست‌ها</small><b id="profileLosses">۰</b></div><div><small>نرخ پیروزی</small><b id="profileWinRate">۰٪</b></div></div>
+<div class="profile-section-title"><div><small>PERSONALIZATION</small><h3>نشان فرمانده</h3></div><span>انتخاب آواتار</span></div>
+<div class="avatar-choices" id="avatarChoices"><button type="button" data-avatar="♜">♜</button><button type="button" data-avatar="⚔">⚔</button><button type="button" data-avatar="♛">♛</button><button type="button" data-avatar="☠">☠</button><button type="button" data-avatar="✦">✦</button><button type="button" data-avatar="◆">◆</button></div>
+<div class="profile-frame-info"><b>قاب پروفایل</b><span id="profileFrameText">قاب برنزی • سطح ۱</span><small>قاب نقره‌ای در سطح ۱۰ و قاب طلایی در سطح ۲۰ آزاد می‌شود.</small></div>
+<button class="profile-edit" id="profileEdit">تغییر نام فرمانده در تنظیمات ←</button></section>
 <section class="screen" id="placeholder"><button class="back" id="back">← بازگشت</button><div class="coming"><b>⚔</b><small>DARK FRONT</small><h2 id="placeTitle">به‌زودی</h2><p id="placeText">این بخش در مرحله بعدی توسعه فعال می‌شود.</p><label>COMING SOON</label></div></section>
 <section class="screen" id="settingsPage"><button class="back" id="backSettings">← بازگشت</button><div class="form"><small>CONTROL ROOM / ACCOUNT</small><h2>تنظیمات و حساب</h2><label>نام فرمانده</label><input id="editName" maxlength="18"><button id="saveName">ذخیره نام</button><div class="account-panel"><small>وضعیت حساب گوگل</small><b id="authStatus">در حال بررسی وضعیت…</b><p id="authMessage">برای فعال‌سازی ورود گوگل، تنظیمات Firebase پروژه خودت را وارد کن.</p><button id="googleSignIn" type="button">ورود با حساب گوگل</button><button id="googleSignOut" class="ghost" type="button" hidden>خروج از حساب گوگل</button></div><p class="local-note">پیشرفت بازی همچنان فقط روی همین دستگاه ذخیره می‌شود. ورود گوگل در این مرحله برای شناسایی حساب است و اطلاعات بازی را بین دستگاه‌ها همگام‌سازی نمی‌کند.</p></div><button class="danger" id="reset">پاک کردن اطلاعات محلی این نسخه</button></section>
 </main><div class="toast" id="toast"></div><script src="js/app.js"></script><script type="module" src="js/auth.js"></script></body></html>
