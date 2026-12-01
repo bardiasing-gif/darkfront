@@ -79,3 +79,21 @@ body.skin-crimson .unit-art img,body.skin-crimson .deploy-card img,body.skin-cri
 body.skin-ice .unit-art img,body.skin-ice .deploy-card img,body.skin-ice .combat-unit img{filter:hue-rotate(165deg) saturate(1.15)}
 body.skin-gold .unit-art img,body.skin-gold .deploy-card img,body.skin-gold .combat-unit img{filter:sepia(.8) saturate(1.8) hue-rotate(350deg)}
 @media(max-width:360px){.store-grid{gap:8px}.store-item-info{padding:8px}.skin-preview{height:96px}}
+
+/* Phase 11 — Old Giant fighter */
+.old-giant-art{background:linear-gradient(145deg,#795b48,#171717);color:#f0d0a0;overflow:hidden}
+.old-giant-art img,.unit-art img{width:100%;height:100%;object-fit:cover;border-radius:7px}
+.detail-hero.old-giant-art{background:linear-gradient(145deg,#48372d,#12151b);border-color:#8b6845}
+.old-giant-market{display:flex;gap:13px;align-items:center;padding:12px;background:linear-gradient(135deg,rgba(103,68,43,.42),rgba(15,18,20,.98));border-color:#8a6847}
+.old-giant-market-art{width:112px;height:138px;flex-shrink:0;border-radius:10px;overflow:hidden;border:1px solid #a98b68}
+.old-giant-market-art img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.old-giant-market-info{min-width:0;flex:1}
+.old-giant-market-info small{font-size:9px;color:#e0bd83;letter-spacing:1px}
+.old-giant-market-info h3{margin:5px 0;font-size:18px;color:#f2dfc5}
+.old-giant-market-info p{font-size:10px;line-height:1.7;color:#c2b6a8;margin:4px 0}
+.old-giant-market-info>b{display:block;font-size:10px;color:#e5c27e;margin-top:5px}
+.old-giant-market-info button{width:100%;margin-top:8px;padding:9px 6px;border:1px solid #9c7937;border-radius:8px;background:#b18a3b;color:#17130a;font-weight:800;font-size:10px}
+.combat-unit.oldgiant img{width:43px;height:43px;border-color:#d2b28b}
+
+.detail-hero.old-giant-art{background:linear-gradient(0deg,rgba(12,15,20,.96),rgba(12,15,20,.35)),url('../assets/old-giant.webp') center 22%/cover no-repeat;border-color:#8b6845}
+.detail-hero.old-giant-art .detail-symbol{color:#f1d5a7;text-shadow:0 2px 10px #000}
