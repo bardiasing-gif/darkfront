@@ -6,7 +6,7 @@
 1. در Firebase Console یک پروژه بساز و یک Web App به آن اضافه کن.
 2. در Authentication → Sign-in method، روش Google را فعال کن.
 3. در Authentication → Settings → Authorized domains، دامنه‌ای را که بازی را روی آن اجرا می‌کنی اضافه کن. برای توسعه محلی، `localhost` را اضافه کن.
-4. تنظیمات Web App پروژه در فایل `js/firebase-config.js` وارد شده است؛ نیازی به جایگزینی دستی مقادیر نیست. اگر کلید API را محدود کرده‌ای، دامنه `bardiasing-gif.github.io` را در محدودیت‌های HTTP referrer مجاز کن یا موقتاً محدودیت ارجاع‌دهنده را بردار تا ورود آزمایش شود.
+4. تنظیمات Web App را بردار و مقادیر `apiKey`, `authDomain`, `projectId`, `appId` را در `js/firebase-config.js` وارد کن.
 5. بازی را از طریق وب‌سرور اجرا کن؛ فایل را مستقیم با `file://` باز نکن. نمونه با PHP: `php -S localhost:8000` و سپس `http://localhost:8000`.
 
 ## امنیت
