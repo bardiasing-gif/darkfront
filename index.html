@@ -9,7 +9,7 @@
 <section class="screen home" id="home"><header><div class="brand">✦ DARK <b>FRONT</b></div><button class="gear" id="settings">⚙</button></header>
 <div class="player"><div class="avatar" id="homeAvatar">♜</div><div class="playerdata"><small>فرمانده</small><b id="playerName">فرمانده</b><div class="level"><span id="homeLevel">سطح ۱</span><i><u id="homeXpBar"></u></i><span id="homeXpText">۰ / ۱۰۰</span></div></div><div class="resources"><b>● <span id="coins">0</span></b><b>◆ <span id="cups">0</span></b></div></div>
 <div class="battle"><div class="stamp">DF<small>01</small></div><small>YOUR NEXT MISSION</small><h1>برای نبرد<br><em>آماده شو</em></h1><p>ارتشت را انتخاب کن و به میدان برو.</p><button id="battle">ورود به نبرد ←</button></div>
-<div class="tiles"><button id="fighters"><strong>⚔</strong><span><b>نیروهای من</b><small>مدیریت و ارتقای جنگجویان</small></span>←</button><button id="fortress"><strong>♜</strong><span><b>دژ فرماندهی</b><small>ارتقای برج‌ها و استحکامات</small></span>←</button><button id="store"><strong>▣</strong><span><b>فروشگاه</b><small>به‌زودی در دسترس</small></span>←</button></div>
+<div class="tiles"><button id="fighters"><strong>⚔</strong><span><b>نیروهای من</b><small>مدیریت و ارتقای جنگجویان</small></span>←</button><button id="fortress"><strong>♜</strong><span><b>دژ فرماندهی</b><small>ارتقای برج‌ها و استحکامات</small></span>←</button><button id="store"><strong>▣</strong><span><b>فروشگاه</b><small>خرید اسکین و ظاهر نیروها</small></span>←</button></div>
 <nav><span class="selected">⌂<small>خانه</small></span><span id="navF">⚔<small>نیروها</small></span><span id="navS">▣<small>فروشگاه</small></span><span id="profile">♜<small>پروفایل</small></span></nav></section>
 
 <section class="screen units-screen" id="units">
@@ -88,6 +88,13 @@
 <div class="avatar-choices" id="avatarChoices"><button type="button" data-avatar="♜">♜</button><button type="button" data-avatar="⚔">⚔</button><button type="button" data-avatar="♛">♛</button><button type="button" data-avatar="☠">☠</button><button type="button" data-avatar="✦">✦</button><button type="button" data-avatar="◆">◆</button></div>
 <div class="profile-frame-info"><b>قاب پروفایل</b><span id="profileFrameText">قاب برنزی • سطح ۱</span><small>قاب نقره‌ای در سطح ۱۰ و قاب طلایی در سطح ۲۰ آزاد می‌شود.</small></div>
 <button class="profile-edit" id="profileEdit">تغییر نام فرمانده در تنظیمات ←</button></section>
+<section class="screen store-screen" id="storePage">
+<header class="section-head"><button class="back" id="storeBack">← بازگشت</button><div><small>COMMANDER MARKET</small><h2>فروشگاه</h2></div><span class="store-wallet">● <b id="storeCoins">۰</b></span></header>
+<p class="section-note">با سکه‌های نبرد، ظاهر نیروهایت را تغییر بده. اسکین‌ها فقط ظاهری هستند و قدرت نیروها را تغییر نمی‌دهند.</p>
+<div class="store-feature"><small>COLLECTION / COSMETICS</small><h3>پوسته‌های میدان نبرد</h3><p>اسکین دلخواهت را بخر و برای همه نیروها فعال کن.</p></div>
+<div class="store-grid" id="storeGrid"></div>
+<div class="store-footnote">سکه‌ها فقط با پیروزی در نبردهای همین نسخه به دست می‌آیند. خریدها روی همین دستگاه ذخیره می‌شوند.</div>
+</section>
 <section class="screen" id="placeholder"><button class="back" id="back">← بازگشت</button><div class="coming"><b>⚔</b><small>DARK FRONT</small><h2 id="placeTitle">به‌زودی</h2><p id="placeText">این بخش در مرحله بعدی توسعه فعال می‌شود.</p><label>COMING SOON</label></div></section>
 <section class="screen" id="settingsPage"><button class="back" id="backSettings">← بازگشت</button><div class="form"><small>CONTROL ROOM / ACCOUNT</small><h2>تنظیمات و حساب</h2><label>نام فرمانده</label><input id="editName" maxlength="18"><button id="saveName">ذخیره نام</button><div class="account-panel"><small>وضعیت حساب گوگل</small><b id="authStatus">در حال بررسی وضعیت…</b><p id="authMessage">برای فعال‌سازی ورود گوگل، تنظیمات Firebase پروژه خودت را وارد کن.</p><button id="googleSignIn" type="button">ورود با حساب گوگل</button><button id="googleSignOut" class="ghost" type="button" hidden>خروج از حساب گوگل</button></div><p class="local-note">پیشرفت بازی همچنان فقط روی همین دستگاه ذخیره می‌شود. ورود گوگل در این مرحله برای شناسایی حساب است و اطلاعات بازی را بین دستگاه‌ها همگام‌سازی نمی‌کند.</p></div><button class="danger" id="reset">پاک کردن اطلاعات محلی این نسخه</button></section>
 </main><div class="toast" id="toast"></div><script src="js/app.js"></script><script type="module" src="js/auth.js"></script></body></html>

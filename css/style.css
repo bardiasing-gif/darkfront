@@ -52,3 +52,30 @@
 .avatar-choices{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.avatar-choices button{padding:10px 0!important;background:#171d27!important;color:#e8d3a6!important;border:1px solid #ffffff18!important;border-radius:9px;font-size:21px;box-shadow:none!important}.avatar-choices button.selected{border-color:var(--gold)!important;background:#3a2d19!important}
 .profile-frame-info{display:flex;flex-direction:column;gap:4px;padding:13px;background:#171d27;border-right:3px solid var(--gold);border-radius:8px}.profile-frame-info b{font-size:11px}.profile-frame-info span{font-size:11px;color:var(--gold)}.profile-frame-info small{font-size:9px;color:var(--muted)}
 .profile-edit{width:100%;background:#222a35!important;border:1px solid #ffffff17!important;color:#e9d8b5!important;box-shadow:none!important}
+
+/* PHASE 10 — Store and cosmetic skins */
+.store-screen{padding-bottom:34px}
+.store-wallet{display:flex;align-items:center;gap:6px;color:#e8c66d;font-size:13px;white-space:nowrap}
+.store-feature{margin:14px 0 18px;padding:20px;border:1px solid #66502b;border-radius:16px;background:linear-gradient(135deg,rgba(111,76,25,.28),rgba(15,18,20,.96));}
+.store-feature small{color:#d9b85e;letter-spacing:2px;font-size:9px}
+.store-feature h3{margin:8px 0;color:#f4df9c;font-size:20px}
+.store-feature p,.store-item p{color:#a9a9a9;font-size:11px;line-height:1.8;margin:5px 0}
+.store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.store-item{min-width:0;overflow:hidden;border:1px solid #30343a;border-radius:14px;background:#15191e}
+.store-item.equipped{border-color:#c8a34c;box-shadow:0 0 0 1px #c8a34c44}
+.skin-preview{height:116px;display:flex;align-items:center;justify-content:center;gap:9px;position:relative;background:radial-gradient(circle,#41464d,#171a1f 70%);color:#e5c36c}
+.skin-preview span{font-size:39px;text-shadow:0 3px 12px #000}
+.skin-preview b{font-size:17px;letter-spacing:2px}
+.skin-preview-crimson{background:radial-gradient(circle,#702d32,#1b1418 72%);color:#ff8d83}
+.skin-preview-ice{background:radial-gradient(circle,#315c70,#141b24 72%);color:#9ee8ff}
+.skin-preview-gold{background:radial-gradient(circle,#80632b,#211b11 72%);color:#ffe39a}
+.store-item-info{padding:11px}
+.store-item-info>small{font-size:9px;color:#c8a34c}
+.store-item h3{font-size:14px;margin:5px 0}
+.store-item button{width:100%;min-height:37px;margin-top:9px;border:1px solid #9c7937;border-radius:8px;background:#b18a3b;color:#17130a;font-weight:800;font-size:11px}
+.store-item button:disabled{background:#27352b;border-color:#476b4d;color:#a8d6a8}
+.store-footnote{margin:18px 2px;color:#858b91;font-size:10px;line-height:1.9}
+body.skin-crimson .unit-art img,body.skin-crimson .deploy-card img,body.skin-crimson .combat-unit img{filter:hue-rotate(315deg) saturate(1.35)}
+body.skin-ice .unit-art img,body.skin-ice .deploy-card img,body.skin-ice .combat-unit img{filter:hue-rotate(165deg) saturate(1.15)}
+body.skin-gold .unit-art img,body.skin-gold .deploy-card img,body.skin-gold .combat-unit img{filter:sepia(.8) saturate(1.8) hue-rotate(350deg)}
+@media(max-width:360px){.store-grid{gap:8px}.store-item-info{padding:8px}.skin-preview{height:96px}}
