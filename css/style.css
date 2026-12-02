@@ -116,3 +116,18 @@ body.skin-gold .unit-art img,body.skin-gold .deploy-card img,body.skin-gold .com
 
 /* PHASE 15 — Mission-specific objectives */
 .mission-objective{position:absolute;z-index:8;top:7px;left:50%;transform:translateX(-50%);width:min(88%,330px);padding:8px 11px;border:1px solid #d5a64f88;border-radius:10px;background:rgba(12,16,21,.92);box-shadow:0 5px 18px #0009;text-align:center;pointer-events:none}.mission-objective b,.mission-objective span{display:block}.mission-objective b{font-size:11px;color:#f0ce82}.mission-objective span{font-size:9px;color:#d4d8df;margin-top:3px}.mission-objective>i{display:block;height:5px;background:#353a42;border-radius:8px;overflow:hidden;margin-top:6px}.mission-objective>i u{display:block;width:0;height:100%;background:linear-gradient(90deg,#9e702f,#f4d38a);text-decoration:none}.mission-marker{position:absolute;z-index:5;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;width:66px;height:48px;border:1px dashed #f2d184;border-radius:12px;background:#282114dd;color:#ffe39a;font-size:23px;box-shadow:0 0 18px #e6b64a55;pointer-events:none}.mission-marker small{font-size:8px;color:#fff0c6}.capture-marker{border-color:#82d8a2;background:#173324dd;color:#9df0b8}.commander-boss{transform:scale(1.22);filter:drop-shadow(0 0 12px #a52323)}.commander-boss img{border:2px solid #e34d4d!important;box-shadow:0 0 12px #d22}
+
+/* PHASE 15.1 — Commander fortress artwork (transparent PNG) */
+.tower{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.tower-art{display:block;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 5px #000b)}
+.core-art{width:clamp(76px,20vw,112px);height:clamp(82px,22vw,120px);position:absolute;bottom:4px;z-index:0}
+.tower small,.tower .tower-percent{position:relative;z-index:2;text-shadow:0 1px 4px #000,0 1px 6px #000}
+.tower small{background:#10151ddd;border:1px solid #d7b36e88;border-radius:5px;padding:2px 5px;margin-top:auto}
+.tower .tower-hp{z-index:3}
+.enemy-tower,.player-tower{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.side-art{width:clamp(48px,13vw,68px);height:clamp(60px,16vw,82px);position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:0}
+.fortress-preview-art{width:100%;height:190px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 70%,#b8792930,transparent 68%)}
+.fortress-preview-art img{height:100%;max-width:90%;object-fit:contain;filter:drop-shadow(0 8px 14px #000b)}
+.fortress-hero .detail-symbol{font-size:0}
+.tower.destroyed .tower-art{opacity:.18;filter:grayscale(1) brightness(.55)}
+@media(max-width:380px){.core-art{width:76px;height:82px}.side-art{width:48px;height:60px}}
