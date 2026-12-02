@@ -1,0 +1,10 @@
+DARK FRONT — Phase 16
+
+Changes based on the user's latest Phase 15 Fortress Art PNG archive:
+- Player towers now use the commander's fortress upgrade level; enemy towers use the AI difficulty level instead. Upgrading the player's fortress no longer buffs the enemy towers too.
+- Destroying a core awards 3 crowns; side towers award 1 crown.
+- Battle simulation pauses while the browser tab is hidden. Returning within 30 seconds resumes with corrected tick timing; being away longer than 30 seconds counts as a loss.
+- Optional unit artwork now degrades gracefully to a fallback symbol instead of showing a broken-image icon if an asset is missing (the source archive did not contain old-giant.webp).
+- Existing PNG fortress art and previous campaign/store/profile systems are retained.
+
+Validation performed: JavaScript syntax check and ZIP integrity check. No full browser/device playtest was performed.

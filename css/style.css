@@ -131,3 +131,5 @@ body.skin-gold .unit-art img,body.skin-gold .deploy-card img,body.skin-gold .com
 .fortress-hero .detail-symbol{font-size:0}
 .tower.destroyed .tower-art{opacity:.18;filter:grayscale(1) brightness(.55)}
 @media(max-width:380px){.core-art{width:76px;height:82px}.side-art{width:48px;height:60px}}
+/* Phase 16: graceful fallback for units whose optional artwork is not installed yet. */
+.missing-art{display:inline-flex!important;align-items:center;justify-content:center;font-size:1.6rem;color:#f2c46d;text-shadow:0 0 12px #f2a900}
