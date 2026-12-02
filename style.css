@@ -36,3 +36,80 @@
 
 /* Phase 7 — account and Google sign-in panel */
 .account-panel{width:min(100%,390px);margin:18px auto 10px;padding:16px;background:linear-gradient(145deg,#171d28,#10141c);border:1px solid #c49b4b55;border-radius:14px;display:flex;flex-direction:column;gap:9px;text-align:right}.account-panel small{color:var(--gold);font-size:10px}.account-panel b{font-size:14px}.account-panel p,.local-note{font-size:11px;line-height:1.9;color:var(--muted)}.account-panel button{width:100%}.account-panel button[hidden]{display:none}.local-note{max-width:390px;margin:12px auto 18px;padding:0 8px}
+
+/* Phase 9 — Commander profile */
+.profile-screen{gap:13px}.profile-hero{display:flex;align-items:center;gap:12px;padding:17px 13px;background:linear-gradient(135deg,#242a34,#111720);border:1px solid #c9a15a55;border-radius:13px}
+.profile-avatar-wrap{position:relative;flex:0 0 76px;width:76px;height:76px;border-radius:18px;padding:4px;background:linear-gradient(135deg,#b98443,#52361e);box-shadow:0 0 0 2px #d5b16b33,0 6px 18px #0008}
+.profile-avatar-wrap.frame-silver{background:linear-gradient(135deg,#e1e6ef,#667587)}.profile-avatar-wrap.frame-gold{background:linear-gradient(135deg,#fff0a8,#bd842a,#fff0a8)}
+.profile-avatar{height:100%;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#28313e,#11151d);font-size:38px;color:#f1d18a}
+.profile-rank{position:absolute;bottom:-7px;left:-6px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#b98443;color:#17120b;border:2px solid #111720;font-size:10px;font-weight:900}
+.profile-identity{min-width:0;flex:1}.profile-identity small,.profile-identity span{font-size:9px;color:var(--muted)}.profile-identity h2{font-size:17px;margin:5px 0;overflow-wrap:anywhere}
+.profile-cups{text-align:center;border-right:1px solid #ffffff20;padding-right:12px}.profile-cups b,.profile-cups small{display:block}.profile-cups b{font-size:18px;color:var(--gold)}.profile-cups small{font-size:9px;color:var(--muted)}
+.profile-xp{padding:12px;background:#151b25;border:1px solid #ffffff12;border-radius:9px}.profile-xp>div{display:flex;justify-content:space-between;gap:8px;font-size:10px;margin-bottom:9px}.profile-xp>div span{color:var(--muted)}.profile-xp>div b{color:var(--gold);direction:ltr}
+.profile-xp>i{display:block;height:8px;border-radius:8px;background:#30343d;overflow:hidden}.profile-xp>i u{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b7134,#f1d18a);border-radius:8px;transition:width .25s;text-decoration:none}
+.profile-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.profile-stats>div{padding:13px;background:#151b25;border:1px solid #ffffff10;border-radius:9px}.profile-stats small,.profile-stats b{display:block}.profile-stats small{font-size:9px;color:var(--muted)}.profile-stats b{font-size:19px;margin-top:4px;color:#f2d18b}
+.profile-section-title{display:flex;justify-content:space-between;align-items:end;margin-top:5px}.profile-section-title small{font-size:8px;letter-spacing:1.5px;color:var(--gold)}.profile-section-title h3{font-size:15px;margin:3px 0 0}.profile-section-title>span{font-size:9px;color:var(--muted)}
+.avatar-choices{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.avatar-choices button{padding:10px 0!important;background:#171d27!important;color:#e8d3a6!important;border:1px solid #ffffff18!important;border-radius:9px;font-size:21px;box-shadow:none!important}.avatar-choices button.selected{border-color:var(--gold)!important;background:#3a2d19!important}
+.profile-frame-info{display:flex;flex-direction:column;gap:4px;padding:13px;background:#171d27;border-right:3px solid var(--gold);border-radius:8px}.profile-frame-info b{font-size:11px}.profile-frame-info span{font-size:11px;color:var(--gold)}.profile-frame-info small{font-size:9px;color:var(--muted)}
+.profile-edit{width:100%;background:#222a35!important;border:1px solid #ffffff17!important;color:#e9d8b5!important;box-shadow:none!important}
+
+/* PHASE 10 — Store and cosmetic skins */
+.store-screen{padding-bottom:34px}
+.store-wallet{display:flex;align-items:center;gap:6px;color:#e8c66d;font-size:13px;white-space:nowrap}
+.store-feature{margin:14px 0 18px;padding:20px;border:1px solid #66502b;border-radius:16px;background:linear-gradient(135deg,rgba(111,76,25,.28),rgba(15,18,20,.96));}
+.store-feature small{color:#d9b85e;letter-spacing:2px;font-size:9px}
+.store-feature h3{margin:8px 0;color:#f4df9c;font-size:20px}
+.store-feature p,.store-item p{color:#a9a9a9;font-size:11px;line-height:1.8;margin:5px 0}
+.store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.store-item{min-width:0;overflow:hidden;border:1px solid #30343a;border-radius:14px;background:#15191e}
+.store-item.equipped{border-color:#c8a34c;box-shadow:0 0 0 1px #c8a34c44}
+.skin-preview{height:116px;display:flex;align-items:center;justify-content:center;gap:9px;position:relative;background:radial-gradient(circle,#41464d,#171a1f 70%);color:#e5c36c}
+.skin-preview span{font-size:39px;text-shadow:0 3px 12px #000}
+.skin-preview b{font-size:17px;letter-spacing:2px}
+.skin-preview-crimson{background:radial-gradient(circle,#702d32,#1b1418 72%);color:#ff8d83}
+.skin-preview-ice{background:radial-gradient(circle,#315c70,#141b24 72%);color:#9ee8ff}
+.skin-preview-gold{background:radial-gradient(circle,#80632b,#211b11 72%);color:#ffe39a}
+.store-item-info{padding:11px}
+.store-item-info>small{font-size:9px;color:#c8a34c}
+.store-item h3{font-size:14px;margin:5px 0}
+.store-item button{width:100%;min-height:37px;margin-top:9px;border:1px solid #9c7937;border-radius:8px;background:#b18a3b;color:#17130a;font-weight:800;font-size:11px}
+.store-item button:disabled{background:#27352b;border-color:#476b4d;color:#a8d6a8}
+.store-footnote{margin:18px 2px;color:#858b91;font-size:10px;line-height:1.9}
+body.skin-crimson .unit-art img,body.skin-crimson .deploy-card img,body.skin-crimson .combat-unit img{filter:hue-rotate(315deg) saturate(1.35)}
+body.skin-ice .unit-art img,body.skin-ice .deploy-card img,body.skin-ice .combat-unit img{filter:hue-rotate(165deg) saturate(1.15)}
+body.skin-gold .unit-art img,body.skin-gold .deploy-card img,body.skin-gold .combat-unit img{filter:sepia(.8) saturate(1.8) hue-rotate(350deg)}
+@media(max-width:360px){.store-grid{gap:8px}.store-item-info{padding:8px}.skin-preview{height:96px}}
+
+/* Phase 11 — Old Giant fighter */
+.old-giant-art{background:linear-gradient(145deg,#795b48,#171717);color:#f0d0a0;overflow:hidden}
+.old-giant-art img,.unit-art img{width:100%;height:100%;object-fit:cover;border-radius:7px}
+.detail-hero.old-giant-art{background:linear-gradient(145deg,#48372d,#12151b);border-color:#8b6845}
+.old-giant-market{display:flex;gap:13px;align-items:center;padding:12px;background:linear-gradient(135deg,rgba(103,68,43,.42),rgba(15,18,20,.98));border-color:#8a6847}
+.old-giant-market-art{width:112px;height:138px;flex-shrink:0;border-radius:10px;overflow:hidden;border:1px solid #a98b68}
+.old-giant-market-art img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.old-giant-market-info{min-width:0;flex:1}
+.old-giant-market-info small{font-size:9px;color:#e0bd83;letter-spacing:1px}
+.old-giant-market-info h3{margin:5px 0;font-size:18px;color:#f2dfc5}
+.old-giant-market-info p{font-size:10px;line-height:1.7;color:#c2b6a8;margin:4px 0}
+.old-giant-market-info>b{display:block;font-size:10px;color:#e5c27e;margin-top:5px}
+.old-giant-market-info button{width:100%;margin-top:8px;padding:9px 6px;border:1px solid #9c7937;border-radius:8px;background:#b18a3b;color:#17130a;font-weight:800;font-size:10px}
+.combat-unit.oldgiant img{width:43px;height:43px;border-color:#d2b28b}
+
+.detail-hero.old-giant-art{background:linear-gradient(0deg,rgba(12,15,20,.96),rgba(12,15,20,.35)),url('../assets/old-giant.webp') center 22%/cover no-repeat;border-color:#8b6845}
+.detail-hero.old-giant-art .detail-symbol{color:#f1d5a7;text-shadow:0 2px 10px #000}
+
+/* PHASE 14 — 300-stage campaign map */
+.missions-screen{padding-bottom:34px}
+.mission-hero{margin:16px 0;padding:20px;border:1px solid #4b3925;border-radius:18px;background:linear-gradient(135deg,#211b16,#10151a);box-shadow:0 12px 30px #0005}
+.mission-hero small,.mission-hero h3{color:#e9bd73}.mission-hero h3{font-size:22px;margin:7px 0}.mission-hero p{color:#a9aeb7;font-size:13px;line-height:1.9;margin:0 0 15px}
+.mission-progress-track{height:8px;border-radius:20px;background:#30343a;overflow:hidden}.mission-progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9c672b,#f2cb7c);border-radius:20px}
+.mission-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.mission-type{padding:11px;border:1px solid #343943;border-radius:12px;background:#171c23;color:#cbd0d8;font-size:12px}
+.mission-type b{display:block;color:#e8bd75;font-size:13px;margin-bottom:4px}
+.mission-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.mission-stage{min-height:88px;border:1px solid #343943;border-radius:13px;background:linear-gradient(145deg,#202630,#14191f);color:#e8eaf0;padding:10px 5px;text-align:center}
+.mission-stage strong{display:block;font-size:19px;color:#e9bd73}.mission-stage small{display:block;font-size:10px;color:#aeb4be;margin-top:5px}
+.mission-stage.current{border-color:#d9a34e;box-shadow:0 0 0 1px #d9a34e55,inset 0 0 22px #b77b2520}
+.mission-stage.completed{border-color:#547d61;background:linear-gradient(145deg,#1d3028,#151d1a)}.mission-stage.completed strong{color:#8bd4a0}
+.mission-stage.locked{opacity:.42;filter:grayscale(.6)}
+@media(min-width:520px){.mission-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

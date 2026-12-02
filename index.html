@@ -9,10 +9,17 @@
 <section class="screen home" id="home"><header><div class="brand">✦ DARK <b>FRONT</b></div><button class="gear" id="settings">⚙</button></header>
 <div class="player"><div class="avatar" id="homeAvatar">♜</div><div class="playerdata"><small>فرمانده</small><b id="playerName">فرمانده</b><div class="level"><span id="homeLevel">سطح ۱</span><i><u id="homeXpBar"></u></i><span id="homeXpText">۰ / ۱۰۰</span></div></div><div class="resources"><b>● <span id="coins">0</span></b><b>◆ <span id="cups">0</span></b></div></div>
 <div class="battle"><div class="stamp">DF<small>01</small></div><small>YOUR NEXT MISSION</small><h1>برای نبرد<br><em>آماده شو</em></h1><p>ارتشت را انتخاب کن و به میدان برو.</p><button id="battle">ورود به نبرد ←</button></div>
-<div class="tiles"><button id="fighters"><strong>⚔</strong><span><b>نیروهای من</b><small>مدیریت و ارتقای جنگجویان</small></span>←</button><button id="fortress"><strong>♜</strong><span><b>دژ فرماندهی</b><small>ارتقای برج‌ها و استحکامات</small></span>←</button><button id="store"><strong>▣</strong><span><b>فروشگاه</b><small>خرید اسکین و ظاهر نیروها</small></span>←</button></div>
+<div class="tiles"><button id="missions"><strong>⚑</strong><span><b>مراحل عملیات</b><small>۳۰۰ مأموریت و مسیر پیشرفت</small></span>←</button><button id="fighters"><strong>⚔</strong><span><b>نیروهای من</b><small>مدیریت و ارتقای جنگجویان</small></span>←</button><button id="fortress"><strong>♜</strong><span><b>دژ فرماندهی</b><small>ارتقای برج‌ها و استحکامات</small></span>←</button><button id="store"><strong>▣</strong><span><b>فروشگاه</b><small>خرید اسکین و ظاهر نیروها</small></span>←</button></div>
 <nav><span class="selected">⌂<small>خانه</small></span><span id="navF">⚔<small>نیروها</small></span><span id="navS">▣<small>فروشگاه</small></span><span id="profile">♜<small>پروفایل</small></span></nav></section>
 
-<section class="screen units-screen" id="units">
+
+<section class="screen missions-screen" id="missionsPage">
+  <header class="section-head"><button class="back" id="missionsBack">← بازگشت</button><div><small>CAMPAIGN / 300 OPERATIONS</small><h2>مراحل عملیات</h2></div><span class="owned-count" id="missionProgress">۰ / ۳۰۰</span></header>
+  <div class="mission-hero"><small>فرماندهی جبهه</small><h3>۳۰۰ مرحله تا فتح جبهه</h3><p>هر پیروزی، مسیر مرحله بعد را باز می‌کند. سختی دشمن با پیشروی افزایش می‌یابد.</p><div class="mission-progress-track"><i id="missionProgressBar"></i></div></div>
+  <div class="mission-types" id="missionTypes"></div>
+  <div class="mission-grid" id="missionGrid"></div>
+</section>
+\n<section class="screen units-screen" id="units">
   <header class="section-head">
     <button class="back" id="unitsBack">← بازگشت</button>
     <div><small>ARMY MANAGEMENT</small><h2>نیروهای من</h2></div>
