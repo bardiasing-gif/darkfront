@@ -33,7 +33,7 @@ $checks = [
         'message' => 'درایور MySQL برای فاز بک‌اند'
     ],
     'mbstring' => [
-        'required' => false,
+        'required' => true,
         'ok' => extension_loaded('mbstring'),
         'message' => 'افزونه MBstring برای متن فارسی'
     ],

@@ -136,3 +136,12 @@ body.skin-gold .unit-art img,body.skin-gold .deploy-card img,body.skin-gold .com
 
 /* PHASE 18 — local profile backup and recovery */
 .backup-panel{margin-top:14px;padding:15px;border:1px solid #d8ad5840;border-radius:10px;background:#0d121a}.backup-panel>small,.backup-panel>b{display:block}.backup-panel>small{color:var(--gold);font-size:10px;font-weight:800}.backup-panel>b{font-size:11px;margin-top:8px}.backup-panel p{margin:5px 0 10px;font-size:10px}.backup-panel button{width:100%;margin-top:8px}.backup-panel .ghost{border:1px solid #ffffff20!important;background:#171d27!important;color:var(--pale)!important;box-shadow:none!important}.local-note{font-size:10px}.account-panel .ghost{border:1px solid #ffffff20!important;background:#171d27!important;color:var(--pale)!important;box-shadow:none!important}
+
+
+/* DARK FRONT — Home screen background image only. Battle styles are untouched. */
+.screen.home {
+  background-image: linear-gradient(rgba(7, 9, 14, 0.58), rgba(7, 9, 14, 0.76)), url('../assets/home-background.webp');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
