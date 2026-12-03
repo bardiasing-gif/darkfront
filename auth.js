@@ -52,8 +52,60 @@ if (!isFirebaseConfigured) {
     // Keep the signed-in session available after refresh and page navigation.
     await setPersistence(auth, browserLocalPersistence);
 
+    async function cloudRequest(user, method = "GET", profile = null) {
+      const token = await user.getIdToken();
+      const response = await fetch("server/api/profile.php", {
+        method,
+        headers: { "Authorization": `Bearer ${token}`, ...(profile ? {"Content-Type":"application/json"} : {}) },
+        ...(profile ? { body: JSON.stringify({ profile }) } : {}),
+        cache: "no-store"
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) throw new Error(data.message || data.error || `HTTP ${response.status}`);
+      return data;
+    }
+
+    let cloudUser = null;
+    let syncTimer = null;
+    let syncBusy = false;
+    async function initialCloudSync(user) {
+      try {
+        const local = localStorage.getItem("darkFrontCommander_v1");
+        const remote = await cloudRequest(user, "GET");
+        if (local) {
+          // Existing local progress is preserved and uploaded on first link; no silent overwrite.
+          await cloudRequest(user, "PUT", JSON.parse(local));
+          setStatus("حساب گوگل و ذخیره ابری متصل", "پیشرفت این دستگاه با حساب گوگل همگام شد.");
+        } else if (remote.exists && remote.profile) {
+          localStorage.setItem("darkFrontCommander_v1", JSON.stringify(remote.profile));
+          window.dispatchEvent(new CustomEvent("darkfront:cloud-restored"));
+          setStatus("پیشرفت ابری بازیابی شد", "اطلاعات حساب از سرور دریافت شد.");
+        } else {
+          setStatus("حساب گوگل متصل", "با ذخیره اولین پیشرفت، نسخه ابری ساخته می‌شود.");
+        }
+      } catch (error) {
+        console.error("DARK FRONT cloud sync error:", error);
+        setStatus("ورود گوگل فعال؛ ذخیره ابری در دسترس نیست", "تنظیمات PHP، دیتابیس و آدرس API را بررسی کن.");
+      }
+    }
+    window.DARK_FRONT_CLOUD_SYNC = {
+      schedule(profile) {
+        if (!cloudUser || !profile) return;
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(async () => {
+          if (syncBusy) return;
+          syncBusy = true;
+          try { await cloudRequest(cloudUser, "PUT", profile); }
+          catch (error) { console.error("DARK FRONT cloud save failed:", error); }
+          finally { syncBusy = false; }
+        }, 1200);
+      }
+    };
+
     onAuthStateChanged(auth, (user) => {
+      cloudUser = user || null;
       if (user) {
+        initialCloudSync(user);
         setStatus("متصل با گوگل", user.displayName || user.email || "حساب گوگل فعال است.");
         if (signInButton) signInButton.hidden = true;
         if (signOutButton) signOutButton.hidden = false;
@@ -97,7 +149,7 @@ if (!isFirebaseConfigured) {
       }
     });
 
-    // Identity only; game progress remains stored locally on this device.
+    // Google identity plus optional PHP/MySQL account backup sync.
     window.DARK_FRONT_AUTH = { getCurrentUser: () => auth.currentUser };
   } catch (error) {
     console.error("DARK FRONT Firebase initialization error:", error);
