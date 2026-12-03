@@ -1,0 +1,23 @@
+DARK FRONT — Phase 17: Economy, Rewards & Balance
+
+Source: DARK_FRONT_Phase_16_Battle_Fixes.zip
+
+Changes:
+- Match reward calculation is centralized in calculateMatchRewards().
+- Win: 80 base coins + 8 per player crown; campaign win adds 30 coins.
+- Loss: 20 base coins + 5 per player crown (participation reward).
+- Cups: +25 on win, -15 on loss, clamped to a minimum of zero.
+- XP: +50 on win, +20 on loss.
+- Unit upgrade cost growth changed from 1.35 to 1.28.
+- Fortress upgrade cost growth changed from 1.50 to 1.30.
+- Existing Old Giant unlock requirement and doubling upgrade costs are preserved.
+- Existing skin prices, fortress upgrade duration, and speed-up cost are preserved.
+- Existing Phase 15 PNG fortress assets and Phase 16 battle/campaign logic are retained.
+
+Validation:
+- JavaScript syntax check passed.
+- ZIP integrity check passed.
+- No full browser/device playtest was performed.
+
+Important:
+- Economy and rewards are still client-side/localStorage. They are not secure for public online PvP until server-authoritative validation is implemented.

@@ -64,7 +64,7 @@ $('profileBack').onclick=()=>show('home');$('profileEdit').onclick=()=>show('set
 const unitData={swordsman:{name:'شمشیرزن',role:'مبارز نزدیک‌زن',symbol:'⚔',className:'sword-art'},archer:{name:'کماندار',role:'نیروی دوربرد',symbol:'➶',className:'archer-art'},darkking:{name:'پادشاه تاریکی',role:'جنگجوی ویژه',symbol:'♛',className:'king-art'},spiritlord:{name:'فرمانروای ارواح',role:'جادوگر طیفی',symbol:'☠',className:'spirit-art'},oldgiant:{name:'غول پیر',role:'جنگجوی سنگین و قدرتمند',symbol:'♜',className:'old-giant-art',minCups:130,price:4000}};
 
 // همه مقادیر زیر موقت و قابل تنظیم‌اند؛ بالانس نهایی هنوز تعیین نشده است.
-const BALANCE={unitBaseCost:100,unitCostGrowth:1.35,fortressBaseCost:250,fortressCostGrowth:1.5,fortressDurationSeconds:300,speedUpCost:75,statGrowth:0.12};
+const BALANCE={unitBaseCost:100,unitCostGrowth:1.28,fortressBaseCost:250,fortressCostGrowth:1.3,fortressDurationSeconds:300,speedUpCost:75,statGrowth:0.12};
 let currentUnit='swordsman',chosenUnits=['swordsman','archer','darkking','spiritlord'];
 function unitCost(level){return currentUnit==='oldgiant'?200*Math.pow(2,Math.max(0,level-1)):Math.round(BALANCE.unitBaseCost*Math.pow(BALANCE.unitCostGrowth,level-1))}
 function fortressCost(level){return Math.round(BALANCE.fortressBaseCost*Math.pow(BALANCE.fortressCostGrowth,level-1))}
@@ -133,7 +133,41 @@ function tickBattle(){if(!gameState.active||gameState.ended||document.hidden)ret
  for(let u of [...gameState.units]){if(!gameState.units.includes(u))continue;let st=battleStats[u.id],attackRange=u.attackRange??st.range,attackDamage=u.damage??st.damage,attackRate=u.attackRate??st.rate,moveSpeed=u.moveSpeed??st.speed,enemyUnits=gameState.units.filter(v=>v!==u&&v.team!==u.team&&v.lane===u.lane&&Math.abs(v.y-u.y)<attackRange+.035);let enemy=enemyUnits.sort((a,b)=>Math.abs(a.y-u.y)-Math.abs(b.y-u.y))[0];if(enemy){if(now-u.lastAttack>attackRate){enemy.hp-=attackDamage;u.lastAttack=now;if(enemy.hp<=0)destroyUnit(enemy)}}else{if(missionIs(3)&&u.team==='player'&&u.y>=.435&&u.y<=.525){u.y=.49;u.el.style.top='49%';continue}let target=chooseTowerForUnit(u);if(!target){u.y+=u.team==='player'?-moveSpeed*1000*elapsed:moveSpeed*1000*elapsed}else{let ty=towerY(target.tower),dist=Math.abs(ty-u.y);u.targetCore=target.tower.kind==='core';if(dist>attackRange+.025){u.y+= (u.team==='player'?-1:1)*moveSpeed*1000*elapsed}else if(now-u.lastAttack>attackRate){damageTower(target.key,attackDamage,u);u.lastAttack=now;if(!gameState.active)break}}}u.y=Math.max(.055,Math.min(.945,u.y));u.el.style.top=(u.y*100)+'%';u.el.style.left=unitX(u)+'%';u.el.querySelector('i b').style.width=Math.max(0,u.hp/u.maxHp*100)+'%'}
  tickTowers(now);updateMissionObjective(elapsed);renderBattleHud();if(!gameState.active)return;
  if(gameState.time<=0){if(missionIs(1)){finishMatch('loss','زمان عملیات تمام شد و دژ مرکزی دشمن نابود نشد.');return}if(missionIs(0)){finishMatch(towers.playerCore?.hp>0?'win':'loss',towers.playerCore?.hp>0?'دژ تا پایان زمان مقاومت کرد.':'هسته دژ سقوط کرد.');return}if(missionIs(2)){finishMatch('loss','زمان عملیات تمام شد و گروگان‌ها نجات پیدا نکردند.');return}if(missionIs(3)){finishMatch('loss','زمان عملیات تمام شد و منطقه تصرف نشد.');return}if(missionIs(4)){finishMatch('loss','زمان عملیات تمام شد و فرمانده دشمن زنده ماند.');return}if(!gameState.overtime){if(gameState.playerCrowns>gameState.enemyCrowns){finishMatch('win','در پایان زمان اصلی، برج‌های بیشتری از دشمن نابود کردی.');return}if(gameState.enemyCrowns>gameState.playerCrowns){finishMatch('loss','در پایان زمان اصلی، دشمن برج‌های بیشتری نابود کرد.');return}gameState.overtime=true;gameState.time=60;addFeed('وقت اضافه آغاز شد؛ نخستین برج نابودشده برنده است.');renderBattleHud()}else{let playerHp=['playerLeft','playerRight','playerCore'].reduce((a,k)=>a+(towers[k]?.hp||0),0),enemyHp=['enemyLeft','enemyRight','enemyCore'].reduce((a,k)=>a+(towers[k]?.hp||0),0);finishMatch(playerHp>=enemyHp?'win':'loss','وقت اضافه تمام شد؛ مجموع جان باقی‌مانده برج‌ها تعیین‌کننده بود.')}}}
-function finishMatch(result,message){if(gameState.ended)return;gameState.ended=true;gameState.active=false;if(gameState.loop)clearInterval(gameState.loop);gameState.loop=null;let p=ensureData();if(p){p.cups=Math.max(0,(p.cups||0)+(result==='win'?30:-30));if(result==='win')p.coins=(p.coins||0)+100;p.stats.battles=(p.stats.battles||0)+1;p.stats[result==='win'?'wins':'losses']=(p.stats[result==='win'?'wins':'losses']||0)+1;p.xp=(p.xp||0)+(result==='win'?50:20);if(result==='win'&&gameState.missionStage>0){let stage=gameState.missionStage;if(!p.campaign.completed.includes(stage))p.campaign.completed.push(stage);p.campaign.highestUnlocked=Math.max(p.campaign.highestUnlocked,Math.min(300,stage+1));}saveProfile(p);update()}let title=result==='win'?'پیروزی!':'شکست';let reward=result==='win'?'۱۰۰ سکه و ۳۰ جام دریافت کردی.':'۳۰ جام از دست دادی؛ سکه‌ای دریافت نمی‌کنی.';if(gameState.missionStage>0)reward=`${result==='win'?'مأموریت با موفقیت انجام شد.':'مأموریت ناموفق بود.'} ${reward}`;if(gameState.missionStage>0&&result==='win')reward+=` مرحله ${faTime(gameState.missionStage)} تکمیل شد و مرحله بعد باز شد.`;$('resultTitle').textContent=title;$('resultText').textContent=`${message} | تاج‌ها: شما ${faTime(gameState.playerCrowns)} - دشمن ${faTime(gameState.enemyCrowns)}. ${reward}`;$('battleResult').hidden=false;addFeed(title+' عملیات پایان یافت.')}
+function calculateMatchRewards(result,stage,playerCrowns){
+ const crowns=Math.max(0,Math.min(5,Number(playerCrowns)||0));
+ const missionWin=result==='win'&&stage>0;
+ const coins=result==='win'?80+(crowns*8)+(missionWin?30:0):20+(crowns*5);
+ const cups=result==='win'?25:-15;
+ const xp=result==='win'?50:20;
+ return {coins,cups,xp};
+}
+function finishMatch(result,message){
+ if(gameState.ended)return;
+ gameState.ended=true;gameState.active=false;
+ if(gameState.loop)clearInterval(gameState.loop);gameState.loop=null;
+ const stage=gameState.missionStage||0;
+ const rewards=calculateMatchRewards(result,stage,gameState.playerCrowns);
+ let p=ensureData();
+ if(p){
+  p.coins=Math.max(0,Number(p.coins)||0)+rewards.coins;
+  p.cups=Math.max(0,(Number(p.cups)||0)+rewards.cups);
+  p.stats.battles=(p.stats.battles||0)+1;
+  p.stats[result==='win'?'wins':'losses']=(p.stats[result==='win'?'wins':'losses']||0)+1;
+  p.xp=(p.xp||0)+rewards.xp;
+  if(result==='win'&&stage>0){
+   if(!p.campaign.completed.includes(stage))p.campaign.completed.push(stage);
+   p.campaign.highestUnlocked=Math.max(p.campaign.highestUnlocked,Math.min(300,stage+1));
+  }
+  saveProfile(p);update();
+ }
+ let title=result==='win'?'پیروزی!':'شکست';
+ let reward=`+${faTime(rewards.coins)} سکه • ${rewards.cups>0?'+':''}${faTime(rewards.cups)} جام • +${faTime(rewards.xp)} XP`;
+ if(stage>0)reward=`${result==='win'?'مأموریت با موفقیت انجام شد.':'مأموریت ناموفق بود.'} ${reward}`;
+ if(stage>0&&result==='win')reward+=` مرحله ${faTime(stage)} تکمیل شد و مرحله بعد باز شد.`;
+ $('resultTitle').textContent=title;
+ $('resultText').textContent=`${message} | تاج‌ها: شما ${faTime(gameState.playerCrowns)} - دشمن ${faTime(gameState.enemyCrowns)}. پاداش: ${reward}`;
+ $('battleResult').hidden=false;addFeed(title+' عملیات پایان یافت.');
+}
 
 let battleHiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(!gameState.active||gameState.ended)return;if(document.hidden){battleHiddenAt=Date.now();return}if(!battleHiddenAt)return;let away=Date.now()-battleHiddenAt;battleHiddenAt=0;if(away>30000){finishMatch('loss','بیش از ۳۰ ثانیه از بازی خارج بودی؛ نبرد باخت محسوب شد.');return}gameState.lastTick=Date.now();});
