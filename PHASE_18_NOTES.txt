@@ -1,0 +1,22 @@
+DARK FRONT — Phase 18: Player Data Management & Local Backup
+
+Source: DARK_FRONT_Phase_17_Economy_Balance.zip
+
+Changes:
+- Added profile schema versioning and normalization for legacy/current local profiles.
+- Added safe numeric bounds and validation for coins, cups, XP, unit levels, fortress state, skins, stats and campaign progress.
+- Added JSON backup export from Settings.
+- Added validated JSON backup restore with a confirmation before replacing current progress.
+- Added local storage status and last-saved timestamp display.
+- Added an optional browser persistent-storage request where supported.
+- Existing Google login remains identity-only; no cloud sync or cross-device account database is implemented.
+- Existing campaign, economy, fortress PNGs, battle logic and assets are retained.
+
+Important limitations:
+- Save files are local and editable by the player; they are not secure against cheating.
+- Import/export transfers progress manually between devices.
+- True cloud saves require a backend/database and authenticated server-side validation.
+
+Validation:
+- JavaScript syntax check and ZIP integrity check are required before release.
+- Full browser/device testing is not claimed.
