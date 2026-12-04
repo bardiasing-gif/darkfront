@@ -137,11 +137,196 @@ body.skin-gold .unit-art img,body.skin-gold .deploy-card img,body.skin-gold .com
 /* PHASE 18 — local profile backup and recovery */
 .backup-panel{margin-top:14px;padding:15px;border:1px solid #d8ad5840;border-radius:10px;background:#0d121a}.backup-panel>small,.backup-panel>b{display:block}.backup-panel>small{color:var(--gold);font-size:10px;font-weight:800}.backup-panel>b{font-size:11px;margin-top:8px}.backup-panel p{margin:5px 0 10px;font-size:10px}.backup-panel button{width:100%;margin-top:8px}.backup-panel .ghost{border:1px solid #ffffff20!important;background:#171d27!important;color:var(--pale)!important;box-shadow:none!important}.local-note{font-size:10px}.account-panel .ghost{border:1px solid #ffffff20!important;background:#171d27!important;color:var(--pale)!important;box-shadow:none!important}
 
+/* ==========================================================
+   DARK FRONT — FANTASY UI REDESIGN
+   CSS-only skin for non-battle screens.
+   IMPORTANT: #battlefield and all arena/combat styles are excluded.
+   ========================================================== */
+:is(#welcome,#name,#story,#home,#missionsPage,#units,#selectUnits,#unitDetail,#fortressPage,#profilePage,#storePage,#settingsPage){
+  --fantasy-gold:#e5c27b;
+  --fantasy-bright:#ffe8b0;
+  --fantasy-bronze:#9c6e3b;
+  --fantasy-ink:#090b12;
+  --fantasy-panel:#171923;
+  --fantasy-line:rgba(207,166,96,.34);
+  background-color:#0b0d14;
+  background-image:radial-gradient(ellipse at 50% -12%,rgba(103,72,112,.25),transparent 48%),linear-gradient(180deg,rgba(13,15,24,.98),rgba(7,9,15,.99));
+}
+:is(#welcome,#name,#story,#home,#missionsPage,#units,#selectUnits,#unitDetail,#fortressPage,#profilePage,#storePage,#settingsPage) .brand{
+  color:#f0e5cf;text-shadow:0 2px 14px #b58b4c55;letter-spacing:2.5px
+}
+:is(#welcome,#name,#story,#home,#missionsPage,#units,#selectUnits,#unitDetail,#fortressPage,#profilePage,#storePage,#settingsPage) .brand b{color:var(--fantasy-bright)}
+:is(#welcome,#name,#story,#home,#missionsPage,#units,#selectUnits,#unitDetail,#fortressPage,#profilePage,#storePage,#settingsPage) h2,
+:is(#welcome,#name,#story,#home,#missionsPage,#units,#selectUnits,#unitDetail,#fortressPage,#profilePage,#storePage,#settingsPage) h3{color:#f3e7d2;text-shadow:0 2px 12px #0009}
+:is(#welcome,#name,#story,#home,#missionsPage,#units,#selectUnits,#unitDetail,#fortressPage,#profilePage,#storePage,#settingsPage) p{color:#aaa7ad}
 
-/* DARK FRONT — Home screen background image only. Battle styles are untouched. */
-.screen.home {
-  background-image: linear-gradient(rgba(7, 9, 14, 0.58), rgba(7, 9, 14, 0.76)), url('../assets/home-background.webp');
-  background-position: center center;
+/* Ornate shared panels */
+:is(#name,#settingsPage) .form,
+#home .player,
+#missionsPage .mission-hero,
+#units .unit-card,
+#selectUnits .select-unit,
+#unitDetail .detail-hero,
+#unitDetail .upgrade-panel,
+#fortressPage .detail-hero,
+#fortressPage .fortress-next,
+#fortressPage .upgrade-panel,
+#fortressPage .timer-panel,
+#profilePage .profile-hero,
+#profilePage .profile-xp,
+#profilePage .profile-stats>div,
+#profilePage .profile-frame-info,
+#storePage .store-feature,
+#storePage .store-item,
+#settingsPage .account-panel,
+#settingsPage .backup-panel{
+  background-color:#171923;
+  background-image:linear-gradient(145deg,rgba(116,86,125,.13),transparent 48%),linear-gradient(180deg,rgba(34,30,39,.94),rgba(13,15,22,.98));
+  border:1px solid var(--fantasy-line);
+  box-shadow:inset 0 1px rgba(255,235,194,.06),0 12px 28px rgba(0,0,0,.28);
+  border-radius:14px;
+}
+:is(#name,#settingsPage) .form,
+#settingsPage .backup-panel{position:relative;overflow:hidden}
+:is(#name,#settingsPage) .form:before,
+#settingsPage .backup-panel:before{
+  content:"";position:absolute;inset:7px;border:1px solid rgba(226,190,126,.10);border-radius:9px;pointer-events:none
+}
+:is(#name,#settingsPage) .sigil{color:var(--fantasy-bright);text-shadow:0 0 22px #d4a95c99}
+
+/* Main menu and fantasy campaign banner */
+#home .player{border-radius:15px;border-color:#a9854c66;padding:14px;background-image:linear-gradient(110deg,rgba(118,81,48,.23),transparent 55%),linear-gradient(145deg,#22202a,#11141d)}
+#home .avatar{border-radius:13px;border:1px solid #e0bd7b99;background:radial-gradient(circle at 35% 20%,#82604a,#29202a 72%);box-shadow:inset 0 0 18px #f0c77b22,0 5px 16px #0008}
+#home .level i{height:6px;background:#302d35;border:1px solid #6f5b43}
+#home .level u{height:100%;background:linear-gradient(90deg,#8b5a31,#e5bd70,#fff0b7);box-shadow:0 0 9px #e0b56a88}
+#home .resources b:first-child{color:#f2cc76;text-shadow:0 0 10px #dba84a55}
+#home .resources b:last-child{color:#c7d7f0}
+#home .battle{border:1px solid #c39a5c;background:linear-gradient(125deg,rgba(30,25,34,.97),rgba(65,39,43,.96) 58%,rgba(17,19,29,.98));box-shadow:inset 0 0 0 3px rgba(226,190,126,.08),0 12px 30px #0008}
+#home .battle:before{content:"";position:absolute;inset:8px;border:1px solid #e6c27b38;border-radius:8px;pointer-events:none;z-index:1}
+#home .battle:after{opacity:.13;background-image:linear-gradient(45deg,transparent 47%,#d9b36b 48%,transparent 50%),linear-gradient(-45deg,transparent 47%,#d9b36b 48%,transparent 50%);background-size:34px 34px;mask-image:linear-gradient(90deg,black,transparent)}
+#home .battle h1{color:#f7e9ce;text-shadow:0 3px 18px #000}
+#home .stamp{border:1px solid #e0bd7b99;color:#f2d69b;background:#15131a88;text-shadow:0 0 12px #d6a64c}
+#home .tiles{gap:10px}
+#home .tiles button{position:relative;min-height:66px;padding:10px 12px!important;border:1px solid #79634466!important;border-radius:12px!important;background:linear-gradient(115deg,#22202a,#131720)!important;box-shadow:inset 0 1px #ffffff0b,0 7px 16px #0004!important;transition:transform .18s,border-color .18s,filter .18s}
+#home .tiles button:active{transform:translateY(1px)}
+#home .tiles strong{border:1px solid #b18b5555;border-radius:10px;background:linear-gradient(145deg,#47352d,#1b1b25);color:#f2d18f;box-shadow:inset 0 0 12px #e0b86a18}
+#home nav{background:linear-gradient(180deg,#171720f5,#090b12f8);border-top:1px solid #b18b5555;box-shadow:0 -8px 24px #0008}
+#home nav .selected{color:#f3d28d;text-shadow:0 0 12px #d5a85d88}
+#home .gear{background:linear-gradient(145deg,#2c2630,#12151e);border:1px solid #b38b5666;color:#f0d39a;box-shadow:inset 0 1px #ffffff14}
+
+/* Welcome and story: fantasy cinematic treatment */
+#welcome .hero-art{border-block-color:#b58a526e;background:radial-gradient(circle at 72% 28%,#84604b 0,transparent 17%),linear-gradient(180deg,#211c2b,#563b42 62%,#11131c);box-shadow:inset 0 -35px 55px #080a11}
+#welcome .moon{background:radial-gradient(circle at 35% 30%,#fff1c8,#d5a66a 62%,#755044);box-shadow:0 0 22px #f0c77b,0 0 80px #d99d5b77}
+#welcome .skyline{background:linear-gradient(180deg,#292331,#0d111a 70%);filter:drop-shadow(0 -8px 12px #0b0d14)}
+#welcome .intro h1{color:#f2e5ce;text-shadow:0 4px 20px #000}
+#welcome .intro h1 em{color:#f1cf8b;text-shadow:0 0 20px #d6a65a55}
+#story .story-art{border-block-color:#b58a526e;background:linear-gradient(180deg,#332333,#8b5545 58%,#17141d);box-shadow:inset 0 -35px 55px #080a11}
+#story .sun{background:radial-gradient(circle at 35% 30%,#fff0c1,#e5a65b 62%,#995b48);box-shadow:0 0 25px #e6b16c,0 0 90px #e17c4a88}
+#story .ruins{background:linear-gradient(180deg,#28202b,#0d1119 72%);filter:drop-shadow(0 -8px 12px #0b0d14)}
+#story .story-copy h2{color:#f4e3c4}
+
+/* Fantasy buttons and form controls, restricted to non-battle screens */
+:is(#welcome,#name,#story,#home,#missionsPage,#units,#selectUnits,#unitDetail,#fortressPage,#profilePage,#storePage,#settingsPage) button:not(.ghost):not(.back):not(.gear):not(.danger){
+  border:1px solid #d5b16f;
+  border-radius:9px;
+  background:linear-gradient(115deg,#80572f,#d0a65e 48%,#f2d99d 54%,#a87942);
+  color:#21170f;
+  box-shadow:inset 0 1px rgba(255,255,255,.32),0 7px 18px rgba(0,0,0,.35),0 0 16px rgba(195,148,75,.12);
+  text-shadow:0 1px rgba(255,255,255,.2)
+}
+:is(#name,#settingsPage) input{background:linear-gradient(180deg,#0b0e16,#15151d);border:1px solid #8e704c;color:#f6ead4;box-shadow:inset 0 2px 8px #0008}
+:is(#name,#settingsPage) input:focus{border-color:#f0d18e;box-shadow:0 0 0 2px #d7ad5840,0 0 16px #d7ad5830}
+:is(#name,#settingsPage) .back,#story .ghost,#settingsPage .danger{color:#c9b99d}
+
+/* Units, loadout, upgrade and fortress detail */
+#units .section-head h2,#selectUnits .section-head h2{color:#f3e4c8}
+#units .owned-count{border-color:#b58c596e;background:#211d25;color:#f1d08e}
+#units .unit-card,#selectUnits .select-unit{border-radius:13px!important;border-color:#76604466!important;background:linear-gradient(120deg,#25212a,#121720)!important;box-shadow:inset 0 1px #ffffff0b,0 7px 16px #0005!important}
+#units .unit-art,#selectUnits .unit-art{border-radius:10px;border:1px solid #b18b5c77;box-shadow:inset 0 0 18px #0008,0 4px 12px #0007}
+#units .unit-meta b,#selectUnits .unit-meta b{color:#f1e4ce}
+#units .unit-meta em{color:#a9d8a8}
+#selectUnits .select-unit.selected{border-color:#e4bd76!important;background:linear-gradient(120deg,#493522,#211b1b)!important;box-shadow:0 0 0 1px #d8ad5844,inset 0 0 20px #d8ad581c!important}
+#selectUnits .select-unit.selected .check{background:linear-gradient(145deg,#f6dda0,#b47b3e);border-color:#f2d18a}
+#units .units-foot,#selectUnits .selection-bottom{border-color:#7c634655}
+:is(#unitDetail,#fortressPage) .detail-hero{border-color:#b58b5c;background-image:linear-gradient(145deg,rgba(95,65,57,.55),rgba(13,16,24,.96));box-shadow:inset 0 0 0 4px #d6b77a12,0 12px 24px #0008}
+:is(#unitDetail,#fortressPage) .stats-grid>div{background:linear-gradient(145deg,#24212b,#11151d);border:1px solid #80654666;border-radius:10px;box-shadow:inset 0 1px #ffffff0a}
+:is(#unitDetail,#fortressPage) .stats-grid small{color:#b9a98e}
+:is(#unitDetail,#fortressPage) .stats-grid b{color:#f0d18f}
+:is(#unitDetail,#fortressPage) .upgrade-panel{border-color:#a17c4d;padding:15px}
+:is(#unitDetail,#fortressPage) .upgrade-panel h3{color:#f3d99e}
+#fortressPage .fortress-next,#fortressPage .timer-panel{border-color:#856847}
+#fortressPage .fortress-preview-art{background:radial-gradient(ellipse at 50% 70%,#d49a4b35,transparent 68%),linear-gradient(180deg,#1d1b25,#10141b);border-radius:13px}
+
+/* Campaign map — carved stone mission plaques */
+#missionsPage .mission-hero{border-color:#b48a54;background:radial-gradient(ellipse at 85% 0,#62465a55,transparent 52%),linear-gradient(135deg,#29212a,#10151d);box-shadow:inset 0 0 0 4px #d6b77a10,0 12px 26px #0008}
+#missionsPage .mission-hero h3{color:#f1d394}
+#missionsPage .mission-progress-track{background:#28252c;border:1px solid #806545;height:10px}
+#missionsPage .mission-progress-track i{background:linear-gradient(90deg,#80512d,#d7a65a,#fff0b2);box-shadow:0 0 12px #d7a65a66}
+#missionsPage .mission-type{border-color:#806747;background:linear-gradient(145deg,#25212b,#121720);border-radius:11px;box-shadow:inset 0 1px #ffffff0b}
+#missionsPage .mission-type b{color:#f0d18f}
+#missionsPage .mission-stage{border-color:#70583d;background:linear-gradient(145deg,#29242d,#141821);box-shadow:inset 0 1px #ffffff0a,0 5px 12px #0004}
+#missionsPage .mission-stage strong{color:#f0d18f}
+#missionsPage .mission-stage.current{border-color:#f0ce88;box-shadow:0 0 0 1px #d9a34e66,inset 0 0 22px #b77b2530,0 0 15px #d7ad5830}
+#missionsPage .mission-stage.completed{border-color:#638d70;background:linear-gradient(145deg,#20392f,#121e1b)}
+
+/* Profile, store and account panels */
+#profilePage .profile-hero{border-color:#b18b5c;background:radial-gradient(circle at 8% 10%,#87603b44,transparent 42%),linear-gradient(145deg,#28232c,#111720);box-shadow:inset 0 0 0 3px #d9b97912,0 10px 24px #0007}
+#profilePage .profile-avatar-wrap{box-shadow:0 0 0 2px #f0d18c44,0 0 22px #c18b3b44,0 7px 18px #0009}
+#profilePage .profile-avatar{background:radial-gradient(circle at 35% 20%,#594452,#171923 70%);color:#f4dda9}
+#profilePage .profile-xp,#profilePage .profile-stats>div{border-color:#80654566}
+#profilePage .profile-xp>i{background:#302b32;border:1px solid #765c40}
+#profilePage .profile-xp>i u{background:linear-gradient(90deg,#80512d,#d7a65a,#ffedb3);box-shadow:0 0 10px #d7a65a66}
+#profilePage .profile-stats b{color:#f2d69a}
+#profilePage .avatar-choices button{border-color:#816847!important;background:linear-gradient(145deg,#29232c,#121720)!important}
+#profilePage .avatar-choices button.selected{border-color:#f0d18c!important;background:linear-gradient(145deg,#62472c,#251c1b)!important;box-shadow:0 0 14px #d7ad5840!important}
+#profilePage .profile-frame-info{border-right-color:#e0b96f}
+#storePage .store-feature{border-color:#c49a5d;background:radial-gradient(ellipse at 90% 0,#8d5d3c44,transparent 48%),linear-gradient(135deg,#30232a,#11151d);box-shadow:inset 0 0 0 4px #e0bd7b10,0 12px 25px #0008}
+#storePage .store-feature small,#storePage .store-item-info>small{color:#f0d18f}
+#storePage .store-feature h3{color:#ffe7b0}
+#storePage .store-item{border-color:#786044;background:linear-gradient(180deg,#211f28,#11151c);box-shadow:inset 0 1px #ffffff0c,0 8px 18px #0006}
+#storePage .store-item.equipped{border-color:#f0d18f;box-shadow:0 0 0 1px #c8a34c55,0 0 20px #d7ad5830}
+#storePage .skin-preview{border-bottom:1px solid #8c704c;background:radial-gradient(circle at 50% 45%,#65516a,#1b1b26 72%);text-shadow:0 3px 14px #000}
+#storePage .skin-preview-crimson{background:radial-gradient(circle at 50% 45%,#88414b,#21151d 72%)}
+#storePage .skin-preview-ice{background:radial-gradient(circle at 50% 45%,#416b83,#141b27 72%)}
+#storePage .skin-preview-gold{background:radial-gradient(circle at 50% 45%,#94703b,#211b17 72%)}
+#storePage .store-item h3{color:#f2e2c7}
+#storePage .store-item button{border-color:#d6b16d;background:linear-gradient(110deg,#80572f,#d0a65e 48%,#f2d99d 54%,#a87942);color:#21170f;box-shadow:inset 0 1px #ffffff55,0 5px 12px #0006}
+#storePage .store-item button:disabled{border-color:#547d61;background:linear-gradient(110deg,#294333,#426b4c);color:#d2f0d3}
+#settingsPage .account-panel{border-color:#92754e}
+#settingsPage .backup-panel{border-color:#92754e;background-image:linear-gradient(145deg,rgba(116,86,125,.13),transparent 48%),linear-gradient(180deg,#22202a,#10141c)}
+#settingsPage .backup-panel>small,#settingsPage .backup-panel> b{color:#f0d18f}
+#settingsPage .account-panel b{color:#f3e3c5}
+#settingsPage .danger{color:#e58a8a}
+
+@media(max-width:380px){
+  #home .battle{padding:21px 16px}
+  #home .tiles button{min-height:62px;padding:9px!important}
+  #profilePage .profile-hero{gap:9px;padding:13px 10px}
+  #storePage .store-grid{gap:9px}
+}
+
+/* Home-only background image — supplied by the user.
+   Intentionally scoped to #home; battle screen styles remain untouched. */
+#home {
+  background-color: #090b12;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(7, 9, 15, 0.58) 0%,
+      rgba(7, 9, 15, 0.70) 48%,
+      rgba(7, 9, 15, 0.88) 100%
+    ),
+    url("../assets/home-background.webp");
   background-size: cover;
+  background-position: center center;
   background-repeat: no-repeat;
 }
+
+/* THORNHUNTER — new fighter artwork */
+.thorn-hunter-art{background:linear-gradient(145deg,#234d7d,#111722);color:#d5e9ff;overflow:hidden}
+.thorn-hunter-art img{width:100%;height:100%;object-fit:cover;object-position:center 24%;border-radius:7px}
+.detail-hero.thorn-hunter-art{background:linear-gradient(0deg,rgba(8,13,22,.96),rgba(8,13,22,.35)),url('../assets/thorn-hunter.webp') center 24%/cover no-repeat;border-color:#4e86bd}
+.detail-hero.thorn-hunter-art .detail-symbol{color:#b8d9ff;text-shadow:0 2px 10px #000}
+.thorn-hunter-market{border-color:#527eaa;background:linear-gradient(135deg,rgba(34,75,117,.5),rgba(15,18,20,.98))}
+.thorn-hunter-market .old-giant-market-art{border-color:#7eacd8}
+.thorn-hunter-market .old-giant-market-info small{color:#a9d5ff}
